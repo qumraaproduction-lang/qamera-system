@@ -1,0 +1,3647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام قمرة للإنتاج الفني - الإصدار الاحترافي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #00d2d3;
+            --danger: #ff6b6b;
+            --warning: #feca57;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* شاشة تسجيل الدخول */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .login-title {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .company-subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .user-role {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .tab-button {
+            background: white;
+            color: var(--primary);
+            padding: 12px 25px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: var(--secondary);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        input[type="number"], 
+        input[type="text"], 
+        input[type="password"],
+        input[type="tel"], 
+        input[type="email"], 
+        input[type="date"], 
+        input[type="datetime-local"],
+        input[type="file"],
+        select, 
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00d2d3, #00a8cc);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #48dbfb, #0abde3);
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 13px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-right: 5px solid var(--primary);
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .item-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status-in {
+            background: linear-gradient(135deg, #00d2d3, #00a8cc);
+        }
+
+        .status-out {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+        }
+
+        .status-paid {
+            background: linear-gradient(135deg, #00d2d3, #00a8cc);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .summary-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            opacity: 0.95;
+            color: white !important;
+        }
+
+        .summary-card .amount {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .metric-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 30px;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -35px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .timeline-date {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .timeline-user {
+            font-size: 0.85em;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            color: #333;
+        }
+
+        /* جدول زمني */
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .calendar-day-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .calendar-event {
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            margin: 2px 0;
+            cursor: pointer;
+        }
+
+        .calendar-event:hover {
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+        }
+
+        /* القروض */
+        .loan-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-top: 4px solid var(--warning);
+        }
+
+        .loan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .loan-amount {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--warning);
+        }
+
+        .loan-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* جداول */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95em;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        /* تنبيهات */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(0,210,211,0.1), rgba(0,168,204,0.1));
+            border-right: 4px solid var(--success);
+            color: #00747a;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(254,202,87,0.1), rgba(255,159,243,0.1));
+            border-right: 4px solid var(--warning);
+            color: #8b6914;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(238,90,36,0.1));
+            border-right: 4px solid var(--danger);
+            color: #c41e3a;
+        }
+
+        /* الصلاحيات */
+        .permission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .permission-item {
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .permission-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* مربع البحث */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            padding-right: 40px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* حالة فارغة */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        .empty-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* رسوم متحركة */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* تحسينات الطباعة */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .tabs, .user-info, .logout-btn, button, .modal {
+                display: none !important;
+            }
+            
+            .container {
+                padding: 0;
+            }
+            
+            .main-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-metrics {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* تحميل الملفات */
+        .file-upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .file-upload-area:hover {
+            background: rgba(102,126,234,0.05);
+            border-color: var(--secondary);
+        }
+
+        .file-upload-icon {
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .attached-files {
+            margin-top: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            font-size: 1.5em;
+            color: var(--primary);
+        }
+
+        /* تبويب فرعي */
+        .sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .sub-tab {
+            padding: 8px 20px;
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -12px;
+        }
+
+        .sub-tab:hover {
+            color: var(--primary);
+        }
+
+        .sub-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* شارات الإشعارات */
+        .notification-badge {
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8em;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            animation: pulse 2s infinite;
+        }
+
+        /* قائمة النشاطات */
+        .activity-log {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .activity-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .activity-meta {
+            font-size: 0.85em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">📸</div>
+                <h1 class="login-title">قمرة للإنتاج الفني</h1>
+                <p class="login-subtitle">نظام الإدارة المتكامل</p>
+            </div>
+            
+            <div class="input-group">
+                <label>اسم المستخدم:</label>
+                <input type="text" id="username" placeholder="أدخل اسم المستخدم">
+            </div>
+            
+            <div class="input-group">
+                <label>كلمة المرور:</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور">
+            </div>
+            
+            <button onclick="login()" style="width: 100%; margin-top: 20px;">
+                تسجيل الدخول
+            </button>
+            
+            <div class="alert alert-info" style="margin-top: 20px;">
+                <span>💡</span>
+                <div>
+                    <strong>حسابات تجريبية:</strong><br>
+                    مدير: admin / 123456<br>
+                    شريك: partner / 123456<br>
+                    موظف: employee / 123456
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div class="container" id="mainApp">
+        <div class="main-container">
+            <div class="header">
+                <div class="header-content">
+                    <h1>📸 قمرة للإنتاج الفني</h1>
+                    <div class="company-subtitle">نظام إدارة متكامل احترافي</div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">م</div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">المستخدم</div>
+                            <div class="user-role" id="userRole">الصلاحية</div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('dashboard')" data-permission="dashboard">
+                    🏠 لوحة التحكم
+                </button>
+                <button class="tab-button" onclick="switchTab('finance')" data-permission="finance">
+                    💰 المالية
+                </button>
+                <button class="tab-button" onclick="switchTab('loans')" data-permission="loans">
+                    💳 القروض
+                    <span class="notification-badge" id="loansBadge" style="display: none;">0</span>
+                </button>
+                <button class="tab-button" onclick="switchTab('employees')" data-permission="employees">
+                    👥 الموظفين
+                </button>
+                <button class="tab-button" onclick="switchTab('equipment')" data-permission="equipment">
+                    📦 المعدات
+                </button>
+                <button class="tab-button" onclick="switchTab('customers')" data-permission="customers">
+                    🎬 الزبائن
+                </button>
+                <button class="tab-button" onclick="switchTab('calendar')" data-permission="calendar">
+                    📅 الجدول الزمني
+                </button>
+                <button class="tab-button" onclick="switchTab('reports')" data-permission="reports">
+                    📊 التقارير
+                </button>
+                <button class="tab-button" onclick="switchTab('settings')" data-permission="settings">
+                    ⚙️ الإعدادات
+                </button>
+            </div>
+
+            <!-- لوحة التحكم -->
+            <div id="dashboard" class="tab-content active">
+                <div class="section">
+                    <h2>📊 لوحة التحكم الرئيسية</h2>
+                    
+                    <div class="dashboard-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-label">إجمالي الإيرادات</div>
+                            <div class="metric-value" id="dashRevenue">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">📉</div>
+                            <div class="metric-label">إجمالي المصروفات</div>
+                            <div class="metric-value" id="dashExpenses">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">💎</div>
+                            <div class="metric-label">صافي الربح</div>
+                            <div class="metric-value" id="dashProfit">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">💳</div>
+                            <div class="metric-label">إجمالي القروض</div>
+                            <div class="metric-value" id="dashLoans">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">👥</div>
+                            <div class="metric-label">عدد الموظفين</div>
+                            <div class="metric-value" id="dashEmployees">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">📦</div>
+                            <div class="metric-label">المعدات المتاحة</div>
+                            <div class="metric-value" id="dashEquipmentIn">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">🎬</div>
+                            <div class="metric-label">عدد الزبائن</div>
+                            <div class="metric-value" id="dashCustomers">0</div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">📋</div>
+                            <div class="metric-label">المشاريع النشطة</div>
+                            <div class="metric-value" id="dashProjects">0</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>حصة علي عارف (45%)</h3>
+                            <div class="amount" id="partner1Dash">0</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #48dbfb, #0abde3);">
+                            <h3>حصة علي حسن (45%)</h3>
+                            <div class="amount" id="partner2Dash">0</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                            <h3>حصة التطوير (10%)</h3>
+                            <div class="amount" id="developmentDash">0</div>
+                        </div>
+                    </div>
+
+                    <h3>📜 سجل النشاطات الأخيرة</h3>
+                    <div class="activity-log" id="activityLog">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب المالية -->
+            <div id="finance" class="tab-content">
+                <div class="section">
+                    <h2>💰 الإدارة المالية</h2>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>الإيرادات</h3>
+                            <div class="amount" id="financeRevenue">0</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                            <h3>المصروفات</h3>
+                            <div class="amount" id="financeExpenses">0</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #48dbfb, #0abde3);">
+                            <h3>صافي الربح</h3>
+                            <div class="amount" id="financeProfit">0</div>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>إجمالي الإيرادات:</label>
+                            <input type="number" id="totalRevenue" placeholder="أدخل إجمالي الإيرادات" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>&nbsp;</label>
+                            <button onclick="updateRevenue()" style="height: 45px;">تحديث الإيرادات</button>
+                        </div>
+                    </div>
+
+                    <h3>إضافة مصروف جديد</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>نوع المصروف:</label>
+                            <select id="expenseType">
+                                <option value="رواتب الموظفين">رواتب الموظفين</option>
+                                <option value="أجور التصوير">أجور التصوير</option>
+                                <option value="أجور التصميم">أجور التصميم</option>
+                                <option value="إيجار">إيجار</option>
+                                <option value="كهرباء وماء">كهرباء وماء</option>
+                                <option value="تسويق">تسويق</option>
+                                <option value="صيانة معدات">صيانة معدات</option>
+                                <option value="نقل ومواصلات">نقل ومواصلات</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>المبلغ:</label>
+                            <input type="number" id="expenseAmount" placeholder="المبلغ بالدينار العراقي">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>الوصف:</label>
+                        <textarea id="expenseDescription" placeholder="وصف المصروف"></textarea>
+                    </div>
+                    <button onclick="addExpense()">إضافة المصروف</button>
+
+                    <h3>قائمة المصروفات</h3>
+                    <div id="expensesList"></div>
+                </div>
+            </div>
+
+            <!-- تبويب القروض -->
+            <div id="loans" class="tab-content">
+                <div class="section">
+                    <h2>💳 إدارة القروض</h2>
+                    
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" onclick="switchLoanTab('given')">قروض مُعطاة من الشركة</button>
+                        <button class="sub-tab" onclick="switchLoanTab('received')">قروض مأخوذة للشركة</button>
+                    </div>
+
+                    <div id="givenLoans" class="loan-section active">
+                        <button onclick="showAddLoanModal('given')" class="btn-success">➕ إضافة قرض جديد</button>
+                        
+                        <div class="summary-grid" style="margin-top: 20px;">
+                            <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                                <h3>إجمالي القروض المُعطاة</h3>
+                                <div class="amount" id="totalGivenLoans">0</div>
+                            </div>
+                            <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                                <h3>المُسدد</h3>
+                                <div class="amount" id="paidGivenLoans">0</div>
+                            </div>
+                            <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                                <h3>المتبقي</h3>
+                                <div class="amount" id="remainingGivenLoans">0</div>
+                            </div>
+                        </div>
+                        
+                        <h3>القروض المُعطاة</h3>
+                        <div id="givenLoansList"></div>
+                    </div>
+
+                    <div id="receivedLoans" class="loan-section" style="display: none;">
+                        <button onclick="showAddLoanModal('received')" class="btn-warning">➕ إضافة قرض جديد</button>
+                        
+                        <div class="summary-grid" style="margin-top: 20px;">
+                            <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                                <h3>إجمالي القروض المأخوذة</h3>
+                                <div class="amount" id="totalReceivedLoans">0</div>
+                            </div>
+                            <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                                <h3>المُسدد</h3>
+                                <div class="amount" id="paidReceivedLoans">0</div>
+                            </div>
+                            <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                                <h3>المتبقي</h3>
+                                <div class="amount" id="remainingReceivedLoans">0</div>
+                            </div>
+                        </div>
+                        
+                        <h3>القروض المأخوذة</h3>
+                        <div id="receivedLoansList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب الموظفين -->
+            <div id="employees" class="tab-content">
+                <div class="section">
+                    <h2>👥 إدارة الموظفين</h2>
+                    
+                    <button onclick="showAddEmployeeModal()" class="btn-success">➕ إضافة موظف جديد</button>
+                    
+                    <div class="search-box" style="margin-top: 20px;">
+                        <input type="text" id="employeeSearch" placeholder="🔍 البحث في الموظفين..." onkeyup="searchEmployees()">
+                    </div>
+                    
+                    <div id="employeesList"></div>
+                </div>
+            </div>
+
+            <!-- تبويب المعدات -->
+            <div id="equipment" class="tab-content">
+                <div class="section">
+                    <h2>📦 إدارة المعدات والجرد</h2>
+                    
+                    <button onclick="showAddEquipmentModal()" class="btn-success">➕ إضافة معدة جديدة</button>
+                    
+                    <div class="search-box" style="margin-top: 20px;">
+                        <input type="text" id="equipmentSearch" placeholder="🔍 البحث في المعدات..." onkeyup="searchEquipment()">
+                    </div>
+                    
+                    <div id="equipmentList"></div>
+                </div>
+            </div>
+
+            <!-- تبويب الزبائن -->
+            <div id="customers" class="tab-content">
+                <div class="section">
+                    <h2>🎬 إدارة الزبائن</h2>
+                    
+                    <button onclick="showAddCustomerModal()" class="btn-success">➕ إضافة زبون جديد</button>
+                    
+                    <div class="search-box" style="margin-top: 20px;">
+                        <input type="text" id="customerSearch" placeholder="🔍 البحث في الزبائن..." onkeyup="searchCustomers()">
+                    </div>
+                    
+                    <div id="customersList"></div>
+                </div>
+            </div>
+
+            <!-- تبويب الجدول الزمني -->
+            <div id="calendar" class="tab-content">
+                <div class="section">
+                    <h2>📅 الجدول الزمني للمعدات</h2>
+                    
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button onclick="previousMonth()">◀</button>
+                            <h3 id="calendarMonth">يناير 2024</h3>
+                            <button onclick="nextMonth()">▶</button>
+                        </div>
+                        
+                        <div id="equipmentCalendar">
+                            <!-- سيتم توليد التقويم ديناميكياً -->
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">📋 سجل حركة المعدات</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ والوقت</th>
+                                    <th>المعدة</th>
+                                    <th>العملية</th>
+                                    <th>الزبون</th>
+                                    <th>المستلم/المُرجع</th>
+                                    <th>الملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipmentLog">
+                                <!-- سيتم ملؤها ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب التقارير -->
+            <div id="reports" class="tab-content">
+                <div class="section">
+                    <h2>📊 التقارير والإحصائيات</h2>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>📈 تقرير مالي شامل</h3>
+                            <button onclick="generateFinancialReport()" style="margin-top: 15px;">توليد التقرير</button>
+                        </div>
+                        
+                        <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                            <h3>💳 تقرير القروض</h3>
+                            <button onclick="generateLoansReport()" style="margin-top: 15px;">توليد التقرير</button>
+                        </div>
+                        
+                        <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                            <h3>📦 تقرير المعدات</h3>
+                            <button onclick="generateEquipmentReport()" style="margin-top: 15px;">توليد التقرير</button>
+                        </div>
+                        
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <h3>🎬 تقرير الزبائن</h3>
+                            <button onclick="generateCustomersReport()" style="margin-top: 15px;">توليد التقرير</button>
+                        </div>
+                    </div>
+                    
+                    <div id="reportContent" style="margin-top: 30px;"></div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="exportAllData()" class="btn-info">📥 تصدير كل البيانات</button>
+                        <button onclick="importData()" class="btn-warning" style="margin-right: 10px;">📤 استيراد البيانات</button>
+                        <button onclick="window.print()" style="margin-right: 10px;">🖨️ طباعة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب الإعدادات -->
+            <div id="settings" class="tab-content">
+                <div class="section">
+                    <h2>⚙️ الإعدادات والمستخدمين</h2>
+                    
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" onclick="switchSettingsTab('users')">المستخدمين</button>
+                        <button class="sub-tab" onclick="switchSettingsTab('backup')">النسخ الاحتياطي</button>
+                        <button class="sub-tab" onclick="switchSettingsTab('sync')">المزامنة</button>
+                        <button class="sub-tab" onclick="switchSettingsTab('company')">بيانات الشركة</button>
+                    </div>
+                    
+                    <div id="usersSettings" class="settings-section">
+                        <button onclick="showAddUserModal()" class="btn-success">➕ إضافة مستخدم جديد</button>
+                        
+                        <h3>قائمة المستخدمين</h3>
+                        <div id="usersList"></div>
+                    </div>
+                    
+                    <div id="backupSettings" class="settings-section" style="display: none;">
+                        <h3>النسخ الاحتياطي</h3>
+                        <div class="alert alert-info">
+                            <span>💾</span>
+                            <div>
+                                يمكنك حفظ نسخة احتياطية من جميع بيانات الشركة وإعادة استيرادها عند الحاجة
+                            </div>
+                        </div>
+                        <button onclick="createBackup()" class="btn-success">📥 إنشاء نسخة احتياطية</button>
+                        <button onclick="restoreBackup()" class="btn-warning" style="margin-right: 10px;">📤 استعادة نسخة احتياطية</button>
+                    </div>
+                    
+                    <div id="syncSettings" class="settings-section" style="display: none;">
+                        <h3>المزامنة بين الأجهزة</h3>
+                        <div class="alert alert-warning">
+                            <span>☁️</span>
+                            <div>
+                                <strong>للمشاركة بين أجهزة متعددة:</strong><br>
+                                1. قم بتصدير البيانات من الجهاز الأول<br>
+                                2. احفظ الملف على خدمة سحابية (Google Drive, Dropbox)<br>
+                                3. قم باستيراد الملف على الأجهزة الأخرى<br><br>
+                                أو يمكنك استضافة الموقع على خادم محلي أو سحابي للوصول إليه من أي مكان
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="companySettings" class="settings-section" style="display: none;">
+                        <h3>بيانات الشركة</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>اسم الشركة:</label>
+                                <input type="text" value="قمرة للإنتاج الفني" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>العنوان:</label>
+                                <input type="text" placeholder="عنوان الشركة">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>الشريك الأول:</label>
+                                <input type="text" value="علي عارف (45%)" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>الشريك الثاني:</label>
+                                <input type="text" value="علي حسن (45%)" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal إضافة قرض -->
+    <div id="addLoanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="loanModalTitle">إضافة قرض</h2>
+                <button class="close-modal" onclick="closeModal('addLoanModal')">×</button>
+            </div>
+            <input type="hidden" id="loanType">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>نوع الشخص:</label>
+                    <select id="loanPersonType" onchange="updateLoanPersonList()">
+                        <option value="partner">شريك</option>
+                        <option value="employee">موظف</option>
+                        <option value="other">آخر</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>الشخص:</label>
+                    <select id="loanPerson"></select>
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>المبلغ:</label>
+                    <input type="number" id="loanAmount" placeholder="المبلغ بالدينار">
+                </div>
+                <div class="input-group">
+                    <label>تاريخ القرض:</label>
+                    <input type="date" id="loanDate">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>السبب/الملاحظات:</label>
+                <textarea id="loanNotes" placeholder="سبب القرض أو ملاحظات"></textarea>
+            </div>
+            <button onclick="addLoan()" style="width: 100%;">حفظ القرض</button>
+        </div>
+    </div>
+
+    <!-- Modal إضافة موظف -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة موظف جديد</h2>
+                <button class="close-modal" onclick="closeModal('addEmployeeModal')">×</button>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" id="empName" placeholder="اسم الموظف">
+                </div>
+                <div class="input-group">
+                    <label>الوظيفة:</label>
+                    <input type="text" id="empTitle" placeholder="العنوان الوظيفي">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>الراتب الشهري:</label>
+                    <input type="number" id="empSalary" placeholder="الراتب">
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف:</label>
+                    <input type="tel" id="empPhone" placeholder="07XX XXX XXXX">
+                </div>
+            </div>
+            <button onclick="addEmployee()" style="width: 100%;">حفظ الموظف</button>
+        </div>
+    </div>
+
+    <!-- Modal إضافة معدة -->
+    <div id="addEquipmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة معدة جديدة</h2>
+                <button class="close-modal" onclick="closeModal('addEquipmentModal')">×</button>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>اسم المعدة:</label>
+                    <input type="text" id="eqName" placeholder="مثال: Canon 5D Mark IV">
+                </div>
+                <div class="input-group">
+                    <label>النوع:</label>
+                    <select id="eqType">
+                        <option value="كاميرا">كاميرا</option>
+                        <option value="عدسة">عدسة</option>
+                        <option value="إضاءة">إضاءة</option>
+                        <option value="ميكروفون">ميكروفون</option>
+                        <option value="حامل">حامل</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>الرقم التسلسلي:</label>
+                    <input type="text" id="eqSerial" placeholder="Serial Number">
+                </div>
+                <div class="input-group">
+                    <label>سعر الشراء:</label>
+                    <input type="number" id="eqPrice" placeholder="السعر">
+                </div>
+            </div>
+            <button onclick="addEquipment()" style="width: 100%;">حفظ المعدة</button>
+        </div>
+    </div>
+
+    <!-- Modal إضافة زبون -->
+    <div id="addCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة زبون جديد</h2>
+                <button class="close-modal" onclick="closeModal('addCustomerModal')">×</button>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>اسم الزبون:</label>
+                    <input type="text" id="custName" placeholder="الاسم أو اسم الشركة">
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف:</label>
+                    <input type="tel" id="custPhone" placeholder="07XX XXX XXXX">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>نوع المشروع:</label>
+                    <input type="text" id="custProjectType" placeholder="زفاف، إعلان، فيديو...">
+                </div>
+                <div class="input-group">
+                    <label>الموقع:</label>
+                    <input type="text" id="custLocation" placeholder="موقع التصوير">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>المبلغ الكلي:</label>
+                    <input type="number" id="custTotalAmount" placeholder="المبلغ الكلي">
+                </div>
+                <div class="input-group">
+                    <label>المبلغ المستلم:</label>
+                    <input type="number" id="custReceivedAmount" placeholder="المبلغ المستلم">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>خطة العمل (Excel):</label>
+                <input type="file" id="custWorkPlan" accept=".xlsx,.xls,.csv">
+                <div class="file-upload-area" onclick="document.getElementById('custWorkPlan').click()">
+                    <div class="file-upload-icon">📎</div>
+                    <div>اضغط لرفع ملف خطة العمل</div>
+                </div>
+            </div>
+            <button onclick="addCustomer()" style="width: 100%;">حفظ الزبون</button>
+        </div>
+    </div>
+
+    <!-- Modal إضافة مستخدم -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة مستخدم جديد</h2>
+                <button class="close-modal" onclick="closeModal('addUserModal')">×</button>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>اسم المستخدم:</label>
+                    <input type="text" id="newUsername" placeholder="اسم المستخدم للدخول">
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور:</label>
+                    <input type="password" id="newPassword" placeholder="كلمة المرور">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" id="newFullName" placeholder="الاسم الكامل">
+                </div>
+                <div class="input-group">
+                    <label>نوع المستخدم:</label>
+                    <select id="newUserRole">
+                        <option value="admin">مدير النظام</option>
+                        <option value="partner">شريك</option>
+                        <option value="employee">موظف</option>
+                        <option value="viewer">مشاهد فقط</option>
+                    </select>
+                </div>
+            </div>
+            <h3>الصلاحيات</h3>
+            <div class="permission-grid">
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_finance" class="permission-checkbox">
+                    <label for="perm_finance">المالية</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_loans" class="permission-checkbox">
+                    <label for="perm_loans">القروض</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_employees" class="permission-checkbox">
+                    <label for="perm_employees">الموظفين</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_equipment" class="permission-checkbox">
+                    <label for="perm_equipment">المعدات</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_customers" class="permission-checkbox">
+                    <label for="perm_customers">الزبائن</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_reports" class="permission-checkbox">
+                    <label for="perm_reports">التقارير</label>
+                </div>
+                <div class="permission-item">
+                    <input type="checkbox" id="perm_settings" class="permission-checkbox">
+                    <label for="perm_settings">الإعدادات</label>
+                </div>
+            </div>
+            <button onclick="addUser()" style="width: 100%; margin-top: 20px;">حفظ المستخدم</button>
+        </div>
+    </div>
+
+    <script>
+        // البيانات الرئيسية
+        let currentUser = null;
+        let users = [];
+        let expenses = [];
+        let loans = [];
+        let employees = [];
+        let equipment = [];
+        let customers = [];
+        let equipmentHistory = [];
+        let activityLog = [];
+        let revenue = 0;
+
+        // تهيئة التطبيق
+        function initApp() {
+            loadData();
+            setupDefaultUsers();
+        }
+
+        // إعداد المستخدمين الافتراضيين
+        function setupDefaultUsers() {
+            if (users.length === 0) {
+                users = [
+                    {
+                        id: 1,
+                        username: 'admin',
+                        password: '123456',
+                        fullName: 'مدير النظام',
+                        role: 'admin',
+                        permissions: ['dashboard','finance','loans','employees','equipment','customers','calendar','reports','settings']
+                    },
+                    {
+                        id: 2,
+                        username: 'partner',
+                        password: '123456',
+                        fullName: 'علي عارف',
+                        role: 'partner',
+                        permissions: ['dashboard','finance','loans','reports']
+                    },
+                    {
+                        id: 3,
+                        username: 'employee',
+                        password: '123456',
+                        fullName: 'موظف',
+                        role: 'employee',
+                        permissions: ['dashboard','equipment','customers','calendar']
+                    }
+                ];
+                saveData();
+            }
+        }
+
+        // تسجيل الدخول
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').classList.add('active');
+                
+                // تحديث معلومات المستخدم
+                document.getElementById('userAvatar').textContent = user.fullName[0];
+                document.getElementById('userName').textContent = user.fullName;
+                document.getElementById('userRole').textContent = getRoleText(user.role);
+                
+                // تحديث الصلاحيات
+                updatePermissions();
+                
+                // تسجيل النشاط
+                addActivity('تسجيل دخول', `${user.fullName} سجل دخول للنظام`);
+                
+                // تحديث لوحة التحكم
+                updateDashboard();
+                
+                // مسح حقول الدخول
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            if (confirm('هل تريد تسجيل الخروج من النظام؟')) {
+                addActivity('تسجيل خروج', `${currentUser.fullName} سجل خروج من النظام`);
+                currentUser = null;
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('mainApp').classList.remove('active');
+            }
+        }
+
+        // تحديث الصلاحيات
+        function updatePermissions() {
+            const tabs = document.querySelectorAll('.tab-button[data-permission]');
+            tabs.forEach(tab => {
+                const permission = tab.getAttribute('data-permission');
+                if (!currentUser.permissions.includes(permission)) {
+                    tab.classList.add('disabled');
+                    tab.disabled = true;
+                } else {
+                    tab.classList.remove('disabled');
+                    tab.disabled = false;
+                }
+            });
+        }
+
+        // الحصول على نص الدور
+        function getRoleText(role) {
+            const roles = {
+                'admin': 'مدير النظام',
+                'partner': 'شريك',
+                'employee': 'موظف',
+                'viewer': 'مشاهد'
+            };
+            return roles[role] || 'غير محدد';
+        }
+
+        // إضافة نشاط
+        function addActivity(action, description) {
+            const activity = {
+                id: Date.now(),
+                action,
+                description,
+                user: currentUser ? currentUser.fullName : 'النظام',
+                date: new Date().toISOString()
+            };
+            activityLog.unshift(activity);
+            if (activityLog.length > 50) activityLog.pop();
+            updateActivityLog();
+            saveData();
+        }
+
+        // تحديث سجل النشاطات
+        function updateActivityLog() {
+            const logContainer = document.getElementById('activityLog');
+            if (!logContainer) return;
+            
+            logContainer.innerHTML = '';
+            const recentActivities = activityLog.slice(0, 10);
+            
+            recentActivities.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+                item.innerHTML = `
+                    <div class="activity-icon">📝</div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.action}</div>
+                        <div class="activity-meta">
+                            ${activity.user} - ${new Date(activity.date).toLocaleString('ar-IQ')}
+                        </div>
+                        <div>${activity.description}</div>
+                    </div>
+                `;
+                logContainer.appendChild(item);
+            });
+            
+            if (recentActivities.length === 0) {
+                logContainer.innerHTML = '<div class="empty-state">لا توجد نشاطات مسجلة</div>';
+            }
+        }
+
+        // تبديل التبويبات
+        function switchTab(tabName) {
+            // التحقق من الصلاحيات
+            if (currentUser && !currentUser.permissions.includes(tabName)) {
+                alert('ليس لديك صلاحية للوصول لهذا القسم');
+                return;
+            }
+            
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // تحديث البيانات عند فتح التبويب
+            if (tabName === 'dashboard') updateDashboard();
+            else if (tabName === 'loans') updateLoansLists();
+            else if (tabName === 'employees') updateEmployeesList();
+            else if (tabName === 'equipment') updateEquipmentList();
+            else if (tabName === 'customers') updateCustomersList();
+            else if (tabName === 'calendar') updateCalendar();
+            else if (tabName === 'settings') updateUsersList();
+        }
+
+        // تبديل تبويبات القروض
+        function switchLoanTab(type) {
+            document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (type === 'given') {
+                document.getElementById('givenLoans').style.display = 'block';
+                document.getElementById('receivedLoans').style.display = 'none';
+            } else {
+                document.getElementById('givenLoans').style.display = 'none';
+                document.getElementById('receivedLoans').style.display = 'block';
+            }
+        }
+
+        // تبديل تبويبات الإعدادات
+        function switchSettingsTab(type) {
+            document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            document.getElementById(type + 'Settings').style.display = 'block';
+        }
+
+        // تنسيق العملة
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('ar-IQ', {
+                style: 'currency',
+                currency: 'IQD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // تحديث لوحة التحكم
+        function updateDashboard() {
+            const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+            const profit = revenue - totalExpenses;
+            const totalGiven = loans.filter(l => l.type === 'given').reduce((sum, l) => sum + l.amount, 0);
+            const totalReceived = loans.filter(l => l.type === 'received').reduce((sum, l) => sum + l.amount, 0);
+            const netLoans = totalGiven - totalReceived;
+            
+            document.getElementById('dashRevenue').textContent = formatCurrency(revenue);
+            document.getElementById('dashExpenses').textContent = formatCurrency(totalExpenses);
+            document.getElementById('dashProfit').textContent = formatCurrency(profit);
+            document.getElementById('dashLoans').textContent = formatCurrency(netLoans);
+            document.getElementById('dashEmployees').textContent = employees.length;
+            document.getElementById('dashEquipmentIn').textContent = equipment.filter(e => e.status === 'in').length;
+            document.getElementById('dashCustomers').textContent = customers.length;
+            document.getElementById('dashProjects').textContent = customers.filter(c => c.remainingAmount > 0).length;
+            
+            // حصص الشركاء
+            document.getElementById('partner1Dash').textContent = formatCurrency(profit * 0.45);
+            document.getElementById('partner2Dash').textContent = formatCurrency(profit * 0.45);
+            document.getElementById('developmentDash').textContent = formatCurrency(profit * 0.10);
+            
+            // تحديث المالية
+            document.getElementById('financeRevenue').textContent = formatCurrency(revenue);
+            document.getElementById('financeExpenses').textContent = formatCurrency(totalExpenses);
+            document.getElementById('financeProfit').textContent = formatCurrency(profit);
+            
+            // تحديث شارة القروض
+            const unpaidLoans = loans.filter(l => l.remainingAmount > 0).length;
+            const loansBadge = document.getElementById('loansBadge');
+            if (unpaidLoans > 0) {
+                loansBadge.textContent = unpaidLoans;
+                loansBadge.style.display = 'inline-block';
+            } else {
+                loansBadge.style.display = 'none';
+            }
+        }
+
+        // تحديث الإيرادات
+        function updateRevenue() {
+            const newRevenue = parseFloat(document.getElementById('totalRevenue').value) || 0;
+            if (newRevenue < 0) {
+                alert('الإيرادات لا يمكن أن تكون سالبة');
+                return;
+            }
+            revenue = newRevenue;
+            addActivity('تحديث الإيرادات', `تم تحديث الإيرادات إلى ${formatCurrency(revenue)}`);
+            saveData();
+            updateDashboard();
+            alert('تم تحديث الإيرادات بنجاح');
+        }
+
+        // إضافة مصروف
+        function addExpense() {
+            const type = document.getElementById('expenseType').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const description = document.getElementById('expenseDescription').value;
+            
+            if (!amount || amount <= 0) {
+                alert('يرجى إدخال مبلغ صحيح');
+                return;
+            }
+            
+            const expense = {
+                id: Date.now(),
+                type,
+                amount,
+                description,
+                date: new Date().toISOString(),
+                addedBy: currentUser.fullName
+            };
+            
+            expenses.push(expense);
+            addActivity('إضافة مصروف', `${type}: ${formatCurrency(amount)}`);
+            updateExpensesList();
+            saveData();
+            updateDashboard();
+            
+            // مسح الحقول
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseDescription').value = '';
+            
+            alert('تم إضافة المصروف بنجاح');
+        }
+
+        // تحديث قائمة المصروفات
+        function updateExpensesList() {
+            const container = document.getElementById('expensesList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            expenses.forEach(expense => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${expense.type}</div>
+                        <button class="btn-danger btn-small" onclick="deleteExpense(${expense.id})">حذف</button>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">المبلغ</div>
+                            <div class="detail-value">${formatCurrency(expense.amount)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">التاريخ</div>
+                            <div class="detail-value">${new Date(expense.date).toLocaleDateString('ar-IQ')}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">أضيف بواسطة</div>
+                            <div class="detail-value">${expense.addedBy || 'غير محدد'}</div>
+                        </div>
+                        ${expense.description ? `
+                        <div class="detail-item">
+                            <div class="detail-label">الوصف</div>
+                            <div class="detail-value">${expense.description}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (expenses.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد مصروفات مسجلة</div>';
+            }
+        }
+
+        // حذف مصروف
+        function deleteExpense(id) {
+            if (confirm('هل تريد حذف هذا المصروف؟')) {
+                const expense = expenses.find(e => e.id === id);
+                expenses = expenses.filter(e => e.id !== id);
+                addActivity('حذف مصروف', `تم حذف مصروف: ${expense.type}`);
+                updateExpensesList();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // إظهار نافذة إضافة قرض
+        function showAddLoanModal(type) {
+            document.getElementById('loanType').value = type;
+            document.getElementById('loanModalTitle').textContent = 
+                type === 'given' ? 'إضافة قرض مُعطى من الشركة' : 'إضافة قرض مأخوذ للشركة';
+            updateLoanPersonList();
+            document.getElementById('addLoanModal').classList.add('show');
+        }
+
+        // تحديث قائمة الأشخاص للقروض
+        function updateLoanPersonList() {
+            const personType = document.getElementById('loanPersonType').value;
+            const select = document.getElementById('loanPerson');
+            select.innerHTML = '';
+            
+            if (personType === 'partner') {
+                select.innerHTML = `
+                    <option value="علي عارف">علي عارف</option>
+                    <option value="علي حسن">علي حسن</option>
+                `;
+            } else if (personType === 'employee') {
+                employees.forEach(emp => {
+                    select.innerHTML += `<option value="${emp.name}">${emp.name}</option>`;
+                });
+                if (employees.length === 0) {
+                    select.innerHTML = '<option value="">لا يوجد موظفين</option>';
+                }
+            } else {
+                select.innerHTML = '<option value="">اكتب الاسم يدوياً</option>';
+                select.outerHTML = '<input type="text" id="loanPerson" placeholder="اسم الشخص">';
+            }
+        }
+
+        // إضافة قرض
+        function addLoan() {
+            const type = document.getElementById('loanType').value;
+            const personType = document.getElementById('loanPersonType').value;
+            const person = personType === 'other' ? 
+                document.getElementById('loanPerson').value :
+                document.getElementById('loanPerson').value;
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const date = document.getElementById('loanDate').value;
+            const notes = document.getElementById('loanNotes').value;
+            
+            if (!person || !amount || amount <= 0) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            const loan = {
+                id: Date.now(),
+                type,
+                personType,
+                person,
+                amount,
+                paidAmount: 0,
+                remainingAmount: amount,
+                date: date || new Date().toISOString(),
+                notes,
+                status: 'active',
+                addedBy: currentUser.fullName
+            };
+            
+            loans.push(loan);
+            addActivity('إضافة قرض', `قرض ${type === 'given' ? 'لـ' : 'من'} ${person}: ${formatCurrency(amount)}`);
+            updateLoansLists();
+            saveData();
+            updateDashboard();
+            closeModal('addLoanModal');
+            
+            // مسح الحقول
+            document.getElementById('loanAmount').value = '';
+            document.getElementById('loanDate').value = '';
+            document.getElementById('loanNotes').value = '';
+            
+            alert('تم إضافة القرض بنجاح');
+        }
+
+        // تحديث قوائم القروض
+        function updateLoansLists() {
+            const givenLoans = loans.filter(l => l.type === 'given');
+            const receivedLoans = loans.filter(l => l.type === 'received');
+            
+            // القروض المُعطاة
+            const totalGiven = givenLoans.reduce((sum, l) => sum + l.amount, 0);
+            const paidGiven = givenLoans.reduce((sum, l) => sum + l.paidAmount, 0);
+            const remainingGiven = givenLoans.reduce((sum, l) => sum + l.remainingAmount, 0);
+            
+            document.getElementById('totalGivenLoans').textContent = formatCurrency(totalGiven);
+            document.getElementById('paidGivenLoans').textContent = formatCurrency(paidGiven);
+            document.getElementById('remainingGivenLoans').textContent = formatCurrency(remainingGiven);
+            
+            const givenContainer = document.getElementById('givenLoansList');
+            givenContainer.innerHTML = '';
+            givenLoans.forEach(loan => {
+                const card = document.createElement('div');
+                card.className = 'loan-card';
+                card.innerHTML = `
+                    <div class="loan-header">
+                        <div>
+                            <strong>${loan.person}</strong>
+                            <span class="status-badge ${loan.remainingAmount > 0 ? 'status-pending' : 'status-paid'}">
+                                ${loan.remainingAmount > 0 ? 'غير مسدد' : 'مسدد'}
+                            </span>
+                        </div>
+                        <div class="loan-amount">${formatCurrency(loan.amount)}</div>
+                    </div>
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <div class="detail-label">النوع</div>
+                            <div class="detail-value">${loan.personType === 'partner' ? 'شريك' : loan.personType === 'employee' ? 'موظف' : 'آخر'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">التاريخ</div>
+                            <div class="detail-value">${new Date(loan.date).toLocaleDateString('ar-IQ')}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المسدد</div>
+                            <div class="detail-value">${formatCurrency(loan.paidAmount)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المتبقي</div>
+                            <div class="detail-value">${formatCurrency(loan.remainingAmount)}</div>
+                        </div>
+                    </div>
+                    ${loan.remainingAmount > 0 ? `
+                    <div style="margin-top: 15px;">
+                        <input type="number" id="payment_${loan.id}" placeholder="مبلغ السداد" style="width: 200px; display: inline-block;">
+                        <button class="btn-success btn-small" onclick="payLoan(${loan.id})" style="margin-right: 10px;">سداد</button>
+                        <button class="btn-danger btn-small" onclick="deleteLoan(${loan.id})">حذف</button>
+                    </div>
+                    ` : ''}
+                `;
+                givenContainer.appendChild(card);
+            });
+            
+            if (givenLoans.length === 0) {
+                givenContainer.innerHTML = '<div class="empty-state">لا توجد قروض مُعطاة</div>';
+            }
+            
+            // القروض المأخوذة
+            const totalReceived = receivedLoans.reduce((sum, l) => sum + l.amount, 0);
+            const paidReceived = receivedLoans.reduce((sum, l) => sum + l.paidAmount, 0);
+            const remainingReceived = receivedLoans.reduce((sum, l) => sum + l.remainingAmount, 0);
+            
+            document.getElementById('totalReceivedLoans').textContent = formatCurrency(totalReceived);
+            document.getElementById('paidReceivedLoans').textContent = formatCurrency(paidReceived);
+            document.getElementById('remainingReceivedLoans').textContent = formatCurrency(remainingReceived);
+            
+            const receivedContainer = document.getElementById('receivedLoansList');
+            receivedContainer.innerHTML = '';
+            receivedLoans.forEach(loan => {
+                const card = document.createElement('div');
+                card.className = 'loan-card';
+                card.innerHTML = `
+                    <div class="loan-header">
+                        <div>
+                            <strong>${loan.person}</strong>
+                            <span class="status-badge ${loan.remainingAmount > 0 ? 'status-pending' : 'status-paid'}">
+                                ${loan.remainingAmount > 0 ? 'غير مسدد' : 'مسدد'}
+                            </span>
+                        </div>
+                        <div class="loan-amount">${formatCurrency(loan.amount)}</div>
+                    </div>
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <div class="detail-label">التاريخ</div>
+                            <div class="detail-value">${new Date(loan.date).toLocaleDateString('ar-IQ')}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المسدد</div>
+                            <div class="detail-value">${formatCurrency(loan.paidAmount)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المتبقي</div>
+                            <div class="detail-value">${formatCurrency(loan.remainingAmount)}</div>
+                        </div>
+                    </div>
+                    ${loan.remainingAmount > 0 ? `
+                    <div style="margin-top: 15px;">
+                        <input type="number" id="payment_${loan.id}" placeholder="مبلغ السداد" style="width: 200px; display: inline-block;">
+                        <button class="btn-success btn-small" onclick="payLoan(${loan.id})" style="margin-right: 10px;">سداد</button>
+                        <button class="btn-danger btn-small" onclick="deleteLoan(${loan.id})">حذف</button>
+                    </div>
+                    ` : ''}
+                `;
+                receivedContainer.appendChild(card);
+            });
+            
+            if (receivedLoans.length === 0) {
+                receivedContainer.innerHTML = '<div class="empty-state">لا توجد قروض مأخوذة</div>';
+            }
+        }
+
+        // سداد قرض
+        function payLoan(id) {
+            const payment = parseFloat(document.getElementById(`payment_${id}`).value);
+            if (!payment || payment <= 0) {
+                alert('يرجى إدخال مبلغ السداد');
+                return;
+            }
+            
+            const loan = loans.find(l => l.id === id);
+            if (payment > loan.remainingAmount) {
+                alert('مبلغ السداد أكبر من المبلغ المتبقي');
+                return;
+            }
+            
+            loan.paidAmount += payment;
+            loan.remainingAmount -= payment;
+            
+            addActivity('سداد قرض', `سداد ${formatCurrency(payment)} من قرض ${loan.person}`);
+            updateLoansLists();
+            saveData();
+            updateDashboard();
+            alert('تم تسجيل السداد بنجاح');
+        }
+
+        // حذف قرض
+        function deleteLoan(id) {
+            if (confirm('هل تريد حذف هذا القرض؟')) {
+                const loan = loans.find(l => l.id === id);
+                loans = loans.filter(l => l.id !== id);
+                addActivity('حذف قرض', `تم حذف قرض ${loan.person}`);
+                updateLoansLists();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // إظهار نافذة إضافة موظف
+        function showAddEmployeeModal() {
+            document.getElementById('addEmployeeModal').classList.add('show');
+        }
+
+        // إضافة موظف
+        function addEmployee() {
+            const name = document.getElementById('empName').value;
+            const title = document.getElementById('empTitle').value;
+            const salary = parseFloat(document.getElementById('empSalary').value);
+            const phone = document.getElementById('empPhone').value;
+            
+            if (!name || !title || !salary) {
+                alert('يرجى ملء الحقول المطلوبة');
+                return;
+            }
+            
+            const employee = {
+                id: Date.now(),
+                name,
+                title,
+                salary,
+                phone,
+                addedBy: currentUser.fullName,
+                addedDate: new Date().toISOString()
+            };
+            
+            employees.push(employee);
+            addActivity('إضافة موظف', `تم إضافة الموظف ${name}`);
+            updateEmployeesList();
+            saveData();
+            updateDashboard();
+            closeModal('addEmployeeModal');
+            
+            // مسح الحقول
+            document.getElementById('empName').value = '';
+            document.getElementById('empTitle').value = '';
+            document.getElementById('empSalary').value = '';
+            document.getElementById('empPhone').value = '';
+            
+            alert('تم إضافة الموظف بنجاح');
+        }
+
+        // تحديث قائمة الموظفين
+        function updateEmployeesList() {
+            const container = document.getElementById('employeesList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            employees.forEach(emp => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${emp.name}</div>
+                        <div>
+                            <button class="btn-warning btn-small" onclick="showLoanToEmployee('${emp.name}')" style="margin-left: 10px;">قرض</button>
+                            <button class="btn-danger btn-small" onclick="deleteEmployee(${emp.id})">حذف</button>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">الوظيفة</div>
+                            <div class="detail-value">${emp.title}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الراتب</div>
+                            <div class="detail-value">${formatCurrency(emp.salary)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الهاتف</div>
+                            <div class="detail-value">${emp.phone || 'غير محدد'}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (employees.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا يوجد موظفين مسجلين</div>';
+            }
+        }
+
+        // عرض نافذة قرض للموظف
+        function showLoanToEmployee(empName) {
+            document.getElementById('loanType').value = 'given';
+            document.getElementById('loanPersonType').value = 'employee';
+            updateLoanPersonList();
+            document.getElementById('loanPerson').value = empName;
+            document.getElementById('addLoanModal').classList.add('show');
+        }
+
+        // حذف موظف
+        function deleteEmployee(id) {
+            if (confirm('هل تريد حذف هذا الموظف؟')) {
+                const emp = employees.find(e => e.id === id);
+                employees = employees.filter(e => e.id !== id);
+                addActivity('حذف موظف', `تم حذف الموظف ${emp.name}`);
+                updateEmployeesList();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // البحث في الموظفين
+        function searchEmployees() {
+            const searchTerm = document.getElementById('employeeSearch').value.toLowerCase();
+            const container = document.getElementById('employeesList');
+            const filtered = employees.filter(emp => 
+                emp.name.toLowerCase().includes(searchTerm) ||
+                emp.title.toLowerCase().includes(searchTerm)
+            );
+            
+            container.innerHTML = '';
+            filtered.forEach(emp => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${emp.name}</div>
+                        <button class="btn-danger btn-small" onclick="deleteEmployee(${emp.id})">حذف</button>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">الوظيفة</div>
+                            <div class="detail-value">${emp.title}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الراتب</div>
+                            <div class="detail-value">${formatCurrency(emp.salary)}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد نتائج</div>';
+            }
+        }
+
+        // إظهار نافذة إضافة معدة
+        function showAddEquipmentModal() {
+            document.getElementById('addEquipmentModal').classList.add('show');
+        }
+
+        // إضافة معدة
+        function addEquipment() {
+            const name = document.getElementById('eqName').value;
+            const type = document.getElementById('eqType').value;
+            const serial = document.getElementById('eqSerial').value;
+            const price = parseFloat(document.getElementById('eqPrice').value) || 0;
+            
+            if (!name) {
+                alert('يرجى إدخال اسم المعدة');
+                return;
+            }
+            
+            const equipment_item = {
+                id: Date.now(),
+                name,
+                type,
+                serial,
+                price,
+                status: 'in',
+                addedBy: currentUser.fullName,
+                addedDate: new Date().toISOString()
+            };
+            
+            equipment.push(equipment_item);
+            addActivity('إضافة معدة', `تم إضافة معدة: ${name}`);
+            updateEquipmentList();
+            saveData();
+            updateDashboard();
+            closeModal('addEquipmentModal');
+            
+            // مسح الحقول
+            document.getElementById('eqName').value = '';
+            document.getElementById('eqSerial').value = '';
+            document.getElementById('eqPrice').value = '';
+            
+            alert('تم إضافة المعدة بنجاح');
+        }
+
+        // تحديث قائمة المعدات
+        function updateEquipmentList() {
+            const container = document.getElementById('equipmentList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            equipment.forEach(eq => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                
+                let statusBadge = '';
+                if (eq.status === 'in') {
+                    statusBadge = '<span class="status-badge status-in">داخل الشركة</span>';
+                } else if (eq.status === 'out') {
+                    statusBadge = '<span class="status-badge status-out">خارج الشركة</span>';
+                } else {
+                    statusBadge = '<span class="status-badge status-pending">في الصيانة</span>';
+                }
+                
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${eq.name}</div>
+                        <div>
+                            ${statusBadge}
+                            ${eq.status === 'in' ? `<button class="btn-warning btn-small" onclick="checkoutEquipment(${eq.id})" style="margin-right: 10px;">إخراج</button>` : ''}
+                            ${eq.status === 'out' ? `<button class="btn-success btn-small" onclick="returnEquipment(${eq.id})" style="margin-right: 10px;">إرجاع</button>` : ''}
+                            <button class="btn-danger btn-small" onclick="deleteEquipment(${eq.id})">حذف</button>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">النوع</div>
+                            <div class="detail-value">${eq.type}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الرقم التسلسلي</div>
+                            <div class="detail-value">${eq.serial || 'غير محدد'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">السعر</div>
+                            <div class="detail-value">${formatCurrency(eq.price)}</div>
+                        </div>
+                        ${eq.currentCustomer ? `
+                        <div class="detail-item">
+                            <div class="detail-label">مع الزبون</div>
+                            <div class="detail-value">${eq.currentCustomer}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (equipment.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد معدات مسجلة</div>';
+            }
+        }
+
+        // إخراج معدة
+        function checkoutEquipment(id) {
+            const customerName = prompt('اسم الزبون الذي سيستلم المعدة:');
+            if (!customerName) return;
+            
+            const reason = prompt('سبب الإخراج:');
+            const eq = equipment.find(e => e.id === id);
+            
+            eq.status = 'out';
+            eq.currentCustomer = customerName;
+            eq.checkoutDate = new Date().toISOString();
+            eq.checkoutBy = currentUser.fullName;
+            
+            // إضافة إلى السجل
+            equipmentHistory.push({
+                equipmentId: id,
+                equipmentName: eq.name,
+                action: 'checkout',
+                customer: customerName,
+                reason,
+                user: currentUser.fullName,
+                date: new Date().toISOString()
+            });
+            
+            addActivity('إخراج معدة', `${eq.name} - ${customerName}`);
+            updateEquipmentList();
+            updateEquipmentLog();
+            saveData();
+            updateDashboard();
+        }
+
+        // إرجاع معدة
+        function returnEquipment(id) {
+            if (confirm('هل تريد إرجاع هذه المعدة؟')) {
+                const eq = equipment.find(e => e.id === id);
+                const customer = eq.currentCustomer;
+                
+                eq.status = 'in';
+                eq.currentCustomer = null;
+                eq.returnDate = new Date().toISOString();
+                eq.returnBy = currentUser.fullName;
+                
+                // إضافة إلى السجل
+                equipmentHistory.push({
+                    equipmentId: id,
+                    equipmentName: eq.name,
+                    action: 'return',
+                    customer,
+                    user: currentUser.fullName,
+                    date: new Date().toISOString()
+                });
+                
+                addActivity('إرجاع معدة', `${eq.name} من ${customer}`);
+                updateEquipmentList();
+                updateEquipmentLog();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // حذف معدة
+        function deleteEquipment(id) {
+            if (confirm('هل تريد حذف هذه المعدة؟')) {
+                const eq = equipment.find(e => e.id === id);
+                equipment = equipment.filter(e => e.id !== id);
+                addActivity('حذف معدة', `تم حذف معدة: ${eq.name}`);
+                updateEquipmentList();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // البحث في المعدات
+        function searchEquipment() {
+            const searchTerm = document.getElementById('equipmentSearch').value.toLowerCase();
+            const container = document.getElementById('equipmentList');
+            const filtered = equipment.filter(eq => 
+                eq.name.toLowerCase().includes(searchTerm) ||
+                eq.type.toLowerCase().includes(searchTerm) ||
+                (eq.serial && eq.serial.toLowerCase().includes(searchTerm))
+            );
+            
+            container.innerHTML = '';
+            filtered.forEach(eq => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                
+                let statusBadge = '';
+                if (eq.status === 'in') {
+                    statusBadge = '<span class="status-badge status-in">داخل الشركة</span>';
+                } else if (eq.status === 'out') {
+                    statusBadge = '<span class="status-badge status-out">خارج الشركة</span>';
+                } else {
+                    statusBadge = '<span class="status-badge status-pending">في الصيانة</span>';
+                }
+                
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${eq.name}</div>
+                        <div>
+                            ${statusBadge}
+                            <button class="btn-danger btn-small" onclick="deleteEquipment(${eq.id})">حذف</button>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">النوع</div>
+                            <div class="detail-value">${eq.type}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد نتائج</div>';
+            }
+        }
+
+        // تحديث سجل المعدات
+        function updateEquipmentLog() {
+            const tbody = document.getElementById('equipmentLog');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            const recentHistory = equipmentHistory.slice(-20).reverse();
+            
+            recentHistory.forEach(entry => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${new Date(entry.date).toLocaleString('ar-IQ')}</td>
+                    <td>${entry.equipmentName}</td>
+                    <td>${entry.action === 'checkout' ? 'إخراج' : 'إرجاع'}</td>
+                    <td>${entry.customer}</td>
+                    <td>${entry.user}</td>
+                    <td>${entry.reason || '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            if (recentHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">لا توجد حركات مسجلة</td></tr>';
+            }
+        }
+
+        // إظهار نافذة إضافة زبون
+        function showAddCustomerModal() {
+            document.getElementById('addCustomerModal').classList.add('show');
+        }
+
+        // إضافة زبون
+        function addCustomer() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const projectType = document.getElementById('custProjectType').value;
+            const location = document.getElementById('custLocation').value;
+            const totalAmount = parseFloat(document.getElementById('custTotalAmount').value) || 0;
+            const receivedAmount = parseFloat(document.getElementById('custReceivedAmount').value) || 0;
+            const workPlanFile = document.getElementById('custWorkPlan').files[0];
+            
+            if (!name || !phone) {
+                alert('يرجى ملء الحقول المطلوبة');
+                return;
+            }
+            
+            const customer = {
+                id: Date.now(),
+                name,
+                phone,
+                projectType,
+                location,
+                totalAmount,
+                receivedAmount,
+                remainingAmount: totalAmount - receivedAmount,
+                workPlan: workPlanFile ? workPlanFile.name : null,
+                addedBy: currentUser.fullName,
+                addedDate: new Date().toISOString()
+            };
+            
+            customers.push(customer);
+            addActivity('إضافة زبون', `تم إضافة الزبون ${name}`);
+            updateCustomersList();
+            saveData();
+            updateDashboard();
+            closeModal('addCustomerModal');
+            
+            // مسح الحقول
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('custProjectType').value = '';
+            document.getElementById('custLocation').value = '';
+            document.getElementById('custTotalAmount').value = '';
+            document.getElementById('custReceivedAmount').value = '';
+            document.getElementById('custWorkPlan').value = '';
+            
+            alert('تم إضافة الزبون بنجاح');
+        }
+
+        // تحديث قائمة الزبائن
+        function updateCustomersList() {
+            const container = document.getElementById('customersList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            customers.forEach(cust => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${cust.name}</div>
+                        <div>
+                            ${cust.remainingAmount > 0 ? 
+                                `<span class="status-badge status-pending">متبقي: ${formatCurrency(cust.remainingAmount)}</span>` :
+                                `<span class="status-badge status-paid">مكتمل الدفع</span>`
+                            }
+                            <button class="btn-danger btn-small" onclick="deleteCustomer(${cust.id})" style="margin-right: 10px;">حذف</button>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">الهاتف</div>
+                            <div class="detail-value">${cust.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">نوع المشروع</div>
+                            <div class="detail-value">${cust.projectType || 'غير محدد'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المبلغ الكلي</div>
+                            <div class="detail-value">${formatCurrency(cust.totalAmount)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">المستلم</div>
+                            <div class="detail-value">${formatCurrency(cust.receivedAmount)}</div>
+                        </div>
+                        ${cust.workPlan ? `
+                        <div class="detail-item">
+                            <div class="detail-label">خطة العمل</div>
+                            <div class="detail-value">📎 ${cust.workPlan}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (customers.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا يوجد زبائن مسجلين</div>';
+            }
+        }
+
+        // حذف زبون
+        function deleteCustomer(id) {
+            if (confirm('هل تريد حذف هذا الزبون؟')) {
+                const cust = customers.find(c => c.id === id);
+                customers = customers.filter(c => c.id !== id);
+                addActivity('حذف زبون', `تم حذف الزبون ${cust.name}`);
+                updateCustomersList();
+                saveData();
+                updateDashboard();
+            }
+        }
+
+        // البحث في الزبائن
+        function searchCustomers() {
+            const searchTerm = document.getElementById('customerSearch').value.toLowerCase();
+            const container = document.getElementById('customersList');
+            const filtered = customers.filter(cust => 
+                cust.name.toLowerCase().includes(searchTerm) ||
+                cust.phone.includes(searchTerm) ||
+                (cust.projectType && cust.projectType.toLowerCase().includes(searchTerm))
+            );
+            
+            container.innerHTML = '';
+            filtered.forEach(cust => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${cust.name}</div>
+                        <div>
+                            ${cust.remainingAmount > 0 ? 
+                                `<span class="status-badge status-pending">متبقي: ${formatCurrency(cust.remainingAmount)}</span>` :
+                                `<span class="status-badge status-paid">مكتمل الدفع</span>`
+                            }
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">الهاتف</div>
+                            <div class="detail-value">${cust.phone}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد نتائج</div>';
+            }
+        }
+
+        // تحديث التقويم
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        
+        function updateCalendar() {
+            const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 
+                               'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            document.getElementById('calendarMonth').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // توليد التقويم
+            const calendar = document.getElementById('equipmentCalendar');
+            calendar.innerHTML = '';
+            
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            const calendarGrid = document.createElement('div');
+            calendarGrid.className = 'calendar-grid';
+            
+            // أيام الأسبوع
+            const weekDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            weekDays.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day';
+                dayHeader.innerHTML = `<div class="calendar-day-header">${day}</div>`;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // أيام فارغة قبل بداية الشهر
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // أيام الشهر
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                dayDiv.innerHTML = `<div class="calendar-day-header">${day}</div>`;
+                
+                // البحث عن أحداث في هذا اليوم
+                const dayDate = new Date(currentYear, currentMonth, day);
+                const dayEvents = equipmentHistory.filter(h => {
+                    const eventDate = new Date(h.date);
+                    return eventDate.getDate() === day && 
+                           eventDate.getMonth() === currentMonth &&
+                           eventDate.getFullYear() === currentYear;
+                });
+                
+                dayEvents.forEach(event => {
+                    const eventDiv = document.createElement('div');
+                    eventDiv.className = 'calendar-event';
+                    eventDiv.textContent = `${event.action === 'checkout' ? '📤' : '📥'} ${event.equipmentName}`;
+                    eventDiv.title = `${event.action === 'checkout' ? 'إخراج' : 'إرجاع'}: ${event.equipmentName} - ${event.customer}`;
+                    dayDiv.appendChild(eventDiv);
+                });
+                
+                calendarGrid.appendChild(dayDiv);
+            }
+            
+            calendar.appendChild(calendarGrid);
+            updateEquipmentLog();
+        }
+        
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            updateCalendar();
+        }
+        
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            updateCalendar();
+        }
+
+        // إظهار نافذة إضافة مستخدم
+        function showAddUserModal() {
+            document.getElementById('addUserModal').classList.add('show');
+        }
+
+        // إضافة مستخدم
+        function addUser() {
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const fullName = document.getElementById('newFullName').value;
+            const role = document.getElementById('newUserRole').value;
+            
+            if (!username || !password || !fullName) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // التحقق من عدم وجود اسم مستخدم مكرر
+            if (users.find(u => u.username === username)) {
+                alert('اسم المستخدم موجود بالفعل');
+                return;
+            }
+            
+            // جمع الصلاحيات
+            const permissions = ['dashboard'];
+            const permissionTypes = ['finance', 'loans', 'employees', 'equipment', 'customers', 'calendar', 'reports', 'settings'];
+            
+            if (role === 'admin') {
+                permissions.push(...permissionTypes);
+            } else {
+                permissionTypes.forEach(perm => {
+                    if (document.getElementById(`perm_${perm}`).checked) {
+                        permissions.push(perm);
+                    }
+                });
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                username,
+                password,
+                fullName,
+                role,
+                permissions,
+                addedBy: currentUser.fullName,
+                addedDate: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            addActivity('إضافة مستخدم', `تم إضافة المستخدم ${fullName}`);
+            updateUsersList();
+            saveData();
+            closeModal('addUserModal');
+            
+            // مسح الحقول
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('newFullName').value = '';
+            document.getElementById('newUserRole').value = 'employee';
+            permissionTypes.forEach(perm => {
+                document.getElementById(`perm_${perm}`).checked = false;
+            });
+            
+            alert('تم إضافة المستخدم بنجاح');
+        }
+
+        // تحديث قائمة المستخدمين
+        function updateUsersList() {
+            const container = document.getElementById('usersList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            users.forEach(user => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-title">${user.fullName}</div>
+                        <div>
+                            <span class="status-badge status-in">${getRoleText(user.role)}</span>
+                            ${user.username !== 'admin' ? `
+                            <button class="btn-danger btn-small" onclick="deleteUser(${user.id})" style="margin-right: 10px;">حذف</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <div class="detail-item">
+                            <div class="detail-label">اسم المستخدم</div>
+                            <div class="detail-value">${user.username}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الصلاحيات</div>
+                            <div class="detail-value">${user.permissions.length} صلاحية</div>
+                        </div>
+                        ${user.addedBy ? `
+                        <div class="detail-item">
+                            <div class="detail-label">أضيف بواسطة</div>
+                            <div class="detail-value">${user.addedBy}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // حذف مستخدم
+        function deleteUser(id) {
+            if (confirm('هل تريد حذف هذا المستخدم؟')) {
+                const user = users.find(u => u.id === id);
+                users = users.filter(u => u.id !== id);
+                addActivity('حذف مستخدم', `تم حذف المستخدم ${user.fullName}`);
+                updateUsersList();
+                saveData();
+            }
+        }
+
+        // التقارير
+        function generateFinancialReport() {
+            const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+            const profit = revenue - totalExpenses;
+            
+            const content = document.getElementById('reportContent');
+            content.innerHTML = `
+                <div class="section">
+                    <h2>📈 التقرير المالي الشامل</h2>
+                    <p style="text-align: center; color: #666;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-IQ')}</p>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>الإيرادات</h3>
+                            <div class="amount">${formatCurrency(revenue)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                            <h3>المصروفات</h3>
+                            <div class="amount">${formatCurrency(totalExpenses)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #48dbfb, #0abde3);">
+                            <h3>صافي الربح</h3>
+                            <div class="amount">${formatCurrency(profit)}</div>
+                        </div>
+                    </div>
+                    
+                    <h3>توزيع الأرباح</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الشريك</th>
+                                <th>النسبة</th>
+                                <th>المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>علي عارف</td>
+                                <td>45%</td>
+                                <td>${formatCurrency(profit * 0.45)}</td>
+                            </tr>
+                            <tr>
+                                <td>علي حسن</td>
+                                <td>45%</td>
+                                <td>${formatCurrency(profit * 0.45)}</td>
+                            </tr>
+                            <tr>
+                                <td>حصة التطوير</td>
+                                <td>10%</td>
+                                <td>${formatCurrency(profit * 0.10)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>تفاصيل المصروفات</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>النوع</th>
+                                <th>المبلغ</th>
+                                <th>التاريخ</th>
+                                <th>الوصف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${expenses.map(exp => `
+                                <tr>
+                                    <td>${exp.type}</td>
+                                    <td>${formatCurrency(exp.amount)}</td>
+                                    <td>${new Date(exp.date).toLocaleDateString('ar-IQ')}</td>
+                                    <td>${exp.description || '-'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateLoansReport() {
+            const givenLoans = loans.filter(l => l.type === 'given');
+            const receivedLoans = loans.filter(l => l.type === 'received');
+            
+            const totalGiven = givenLoans.reduce((sum, l) => sum + l.amount, 0);
+            const totalReceived = receivedLoans.reduce((sum, l) => sum + l.amount, 0);
+            const paidGiven = givenLoans.reduce((sum, l) => sum + l.paidAmount, 0);
+            const paidReceived = receivedLoans.reduce((sum, l) => sum + l.paidAmount, 0);
+            
+            const content = document.getElementById('reportContent');
+            content.innerHTML = `
+                <div class="section">
+                    <h2>💳 تقرير القروض</h2>
+                    <p style="text-align: center; color: #666;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-IQ')}</p>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                            <h3>إجمالي القروض المُعطاة</h3>
+                            <div class="amount">${formatCurrency(totalGiven)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                            <h3>إجمالي القروض المأخوذة</h3>
+                            <div class="amount">${formatCurrency(totalReceived)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                            <h3>صافي القروض</h3>
+                            <div class="amount">${formatCurrency(totalGiven - totalReceived)}</div>
+                        </div>
+                    </div>
+                    
+                    <h3>القروض المُعطاة</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الشخص</th>
+                                <th>النوع</th>
+                                <th>المبلغ</th>
+                                <th>المسدد</th>
+                                <th>المتبقي</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${givenLoans.map(loan => `
+                                <tr>
+                                    <td>${loan.person}</td>
+                                    <td>${loan.personType === 'partner' ? 'شريك' : loan.personType === 'employee' ? 'موظف' : 'آخر'}</td>
+                                    <td>${formatCurrency(loan.amount)}</td>
+                                    <td>${formatCurrency(loan.paidAmount)}</td>
+                                    <td>${formatCurrency(loan.remainingAmount)}</td>
+                                    <td>${new Date(loan.date).toLocaleDateString('ar-IQ')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <h3>القروض المأخوذة</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المُقرض</th>
+                                <th>المبلغ</th>
+                                <th>المسدد</th>
+                                <th>المتبقي</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${receivedLoans.map(loan => `
+                                <tr>
+                                    <td>${loan.person}</td>
+                                    <td>${formatCurrency(loan.amount)}</td>
+                                    <td>${formatCurrency(loan.paidAmount)}</td>
+                                    <td>${formatCurrency(loan.remainingAmount)}</td>
+                                    <td>${new Date(loan.date).toLocaleDateString('ar-IQ')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateEquipmentReport() {
+            const content = document.getElementById('reportContent');
+            const inCount = equipment.filter(e => e.status === 'in').length;
+            const outCount = equipment.filter(e => e.status === 'out').length;
+            const totalValue = equipment.reduce((sum, e) => sum + (e.price || 0), 0);
+            
+            content.innerHTML = `
+                <div class="section">
+                    <h2>📦 تقرير المعدات</h2>
+                    <p style="text-align: center; color: #666;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-IQ')}</p>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>إجمالي المعدات</h3>
+                            <div class="amount">${equipment.length}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                            <h3>داخل الشركة</h3>
+                            <div class="amount">${inCount}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                            <h3>خارج الشركة</h3>
+                            <div class="amount">${outCount}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                            <h3>القيمة الإجمالية</h3>
+                            <div class="amount">${formatCurrency(totalValue)}</div>
+                        </div>
+                    </div>
+                    
+                    <h3>قائمة المعدات</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم المعدة</th>
+                                <th>النوع</th>
+                                <th>الرقم التسلسلي</th>
+                                <th>الحالة</th>
+                                <th>السعر</th>
+                                <th>الزبون الحالي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${equipment.map(eq => `
+                                <tr>
+                                    <td>${eq.name}</td>
+                                    <td>${eq.type}</td>
+                                    <td>${eq.serial || '-'}</td>
+                                    <td>${eq.status === 'in' ? 'داخل الشركة' : eq.status === 'out' ? 'خارج الشركة' : 'في الصيانة'}</td>
+                                    <td>${formatCurrency(eq.price || 0)}</td>
+                                    <td>${eq.currentCustomer || '-'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateCustomersReport() {
+            const totalReceivables = customers.reduce((sum, c) => sum + c.totalAmount, 0);
+            const totalReceived = customers.reduce((sum, c) => sum + c.receivedAmount, 0);
+            const totalRemaining = customers.reduce((sum, c) => sum + c.remainingAmount, 0);
+            
+            const content = document.getElementById('reportContent');
+            content.innerHTML = `
+                <div class="section">
+                    <h2>🎬 تقرير الزبائن</h2>
+                    <p style="text-align: center; color: #666;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-IQ')}</p>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>عدد الزبائن</h3>
+                            <div class="amount">${customers.length}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+                            <h3>إجمالي المستحقات</h3>
+                            <div class="amount">${formatCurrency(totalReceivables)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #00d2d3, #00a8cc);">
+                            <h3>المستلم</h3>
+                            <div class="amount">${formatCurrency(totalReceived)}</div>
+                        </div>
+                        <div class="summary-card" style="background: linear-gradient(135deg, #ff6b6b, #ff4757);">
+                            <h3>المتبقي</h3>
+                            <div class="amount">${formatCurrency(totalRemaining)}</div>
+                        </div>
+                    </div>
+                    
+                    <h3>قائمة الزبائن</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>نوع المشروع</th>
+                                <th>المبلغ الكلي</th>
+                                <th>المستلم</th>
+                                <th>المتبقي</th>
+                                <th>خطة العمل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${customers.map(cust => `
+                                <tr>
+                                    <td>${cust.name}</td>
+                                    <td>${cust.phone}</td>
+                                    <td>${cust.projectType || '-'}</td>
+                                    <td>${formatCurrency(cust.totalAmount)}</td>
+                                    <td>${formatCurrency(cust.receivedAmount)}</td>
+                                    <td>${formatCurrency(cust.remainingAmount)}</td>
+                                    <td>${cust.workPlan ? '✅' : '-'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // النسخ الاحتياطي
+        function createBackup() {
+            const backup = {
+                version: '1.0',
+                date: new Date().toISOString(),
+                data: {
+                    users,
+                    expenses,
+                    loans,
+                    employees,
+                    equipment,
+                    customers,
+                    equipmentHistory,
+                    activityLog,
+                    revenue
+                }
+            };
+            
+            const json = JSON.stringify(backup, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `qamera_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            addActivity('نسخ احتياطي', 'تم إنشاء نسخة احتياطية من البيانات');
+            alert('تم إنشاء النسخة الاحتياطية بنجاح');
+        }
+
+        function restoreBackup() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const backup = JSON.parse(event.target.result);
+                        if (confirm('هل أنت متأكد من استعادة النسخة الاحتياطية؟ سيتم استبدال جميع البيانات الحالية.')) {
+                            users = backup.data.users || [];
+                            expenses = backup.data.expenses || [];
+                            loans = backup.data.loans || [];
+                            employees = backup.data.employees || [];
+                            equipment = backup.data.equipment || [];
+                            customers = backup.data.customers || [];
+                            equipmentHistory = backup.data.equipmentHistory || [];
+                            activityLog = backup.data.activityLog || [];
+                            revenue = backup.data.revenue || 0;
+                            
+                            document.getElementById('totalRevenue').value = revenue;
+                            
+                            saveData();
+                            addActivity('استعادة نسخة احتياطية', 'تمت استعادة البيانات من نسخة احتياطية');
+                            updateDashboard();
+                            alert('تمت استعادة النسخة الاحتياطية بنجاح');
+                        }
+                    } catch (error) {
+                        alert('خطأ في قراءة الملف. تأكد من أنه ملف نسخة احتياطية صالح.');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // تصدير البيانات
+        function exportAllData() {
+            const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+            const profit = revenue - totalExpenses;
+            
+            let csv = '\ufeff'; // UTF-8 BOM
+            csv += 'تقرير شامل لشركة قمرة للإنتاج الفني\n';
+            csv += 'التاريخ: ' + new Date().toLocaleDateString('ar-IQ') + '\n\n';
+            
+            // المالية
+            csv += 'التقرير المالي\n';
+            csv += 'الإيرادات,' + revenue + '\n';
+            csv += 'المصروفات,' + totalExpenses + '\n';
+            csv += 'صافي الربح,' + profit + '\n';
+            csv += 'حصة علي عارف,' + (profit * 0.45) + '\n';
+            csv += 'حصة علي حسن,' + (profit * 0.45) + '\n';
+            csv += 'حصة التطوير,' + (profit * 0.10) + '\n\n';
+            
+            // القروض
+            csv += 'القروض\n';
+            csv += 'النوع,الشخص,المبلغ,المسدد,المتبقي,التاريخ\n';
+            loans.forEach(loan => {
+                csv += `"${loan.type}","${loan.person}",${loan.amount},${loan.paidAmount},${loan.remainingAmount},"${new Date(loan.date).toLocaleDateString('ar-IQ')}"\n`;
+            });
+            csv += '\n';
+            
+            // الموظفين
+            csv += 'الموظفين\n';
+            csv += 'الاسم,الوظيفة,الراتب,الهاتف\n';
+            employees.forEach(emp => {
+                csv += `"${emp.name}","${emp.title}",${emp.salary},"${emp.phone || ''}"\n`;
+            });
+            csv += '\n';
+            
+            // المعدات
+            csv += 'المعدات\n';
+            csv += 'الاسم,النوع,الرقم التسلسلي,الحالة,السعر\n';
+            equipment.forEach(eq => {
+                const status = eq.status === 'in' ? 'داخل الشركة' : eq.status === 'out' ? 'خارج الشركة' : 'في الصيانة';
+                csv += `"${eq.name}","${eq.type}","${eq.serial || ''}","${status}",${eq.price || 0}\n`;
+            });
+            csv += '\n';
+            
+            // الزبائن
+            csv += 'الزبائن\n';
+            csv += 'الاسم,الهاتف,نوع المشروع,المبلغ الكلي,المستلم,المتبقي\n';
+            customers.forEach(cust => {
+                csv += `"${cust.name}","${cust.phone}","${cust.projectType || ''}",${cust.totalAmount},${cust.receivedAmount},${cust.remainingAmount}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `qamera_report_${new Date().toLocaleDateString('ar-IQ')}.csv`;
+            link.click();
+            
+            addActivity('تصدير البيانات', 'تم تصدير جميع البيانات');
+        }
+
+        function importData() {
+            restoreBackup();
+        }
+
+        // إغلاق النوافذ المنبثقة
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // حفظ البيانات
+        function saveData() {
+            try {
+                localStorage.setItem('qamera_users', JSON.stringify(users));
+                localStorage.setItem('qamera_expenses', JSON.stringify(expenses));
+                localStorage.setItem('qamera_loans', JSON.stringify(loans));
+                localStorage.setItem('qamera_employees', JSON.stringify(employees));
+                localStorage.setItem('qamera_equipment', JSON.stringify(equipment));
+                localStorage.setItem('qamera_customers', JSON.stringify(customers));
+                localStorage.setItem('qamera_equipment_history', JSON.stringify(equipmentHistory));
+                localStorage.setItem('qamera_activity_log', JSON.stringify(activityLog));
+                localStorage.setItem('qamera_revenue', revenue.toString());
+            } catch (e) {
+                console.error('Error saving data:', e);
+            }
+        }
+
+        // تحميل البيانات
+        function loadData() {
+            try {
+                users = JSON.parse(localStorage.getItem('qamera_users') || '[]');
+                expenses = JSON.parse(localStorage.getItem('qamera_expenses') || '[]');
+                loans = JSON.parse(localStorage.getItem('qamera_loans') || '[]');
+                employees = JSON.parse(localStorage.getItem('qamera_employees') || '[]');
+                equipment = JSON.parse(localStorage.getItem('qamera_equipment') || '[]');
+                customers = JSON.parse(localStorage.getItem('qamera_customers') || '[]');
+                equipmentHistory = JSON.parse(localStorage.getItem('qamera_equipment_history') || '[]');
+                activityLog = JSON.parse(localStorage.getItem('qamera_activity_log') || '[]');
+                revenue = parseFloat(localStorage.getItem('qamera_revenue') || '0');
+                
+                document.getElementById('totalRevenue').value = revenue || '';
+            } catch (e) {
+                console.error('Error loading data:', e);
+            }
+        }
+
+        // إضافة بيانات تجريبية
+        function addSampleData() {
+            if (employees.length === 0) {
+                employees = [
+                    {
+                        id: 1,
+                        name: 'أحمد محمد',
+                        title: 'مصور فوتوغرافي',
+                        salary: 1500000,
+                        phone: '0770 123 4567'
+                    },
+                    {
+                        id: 2,
+                        name: 'فاطمة علي',
+                        title: 'مصممة جرافيك',
+                        salary: 1200000,
+                        phone: '0771 234 5678'
+                    }
+                ];
+            }
+            
+            if (equipment.length === 0) {
+                equipment = [
+                    {
+                        id: 1,
+                        name: 'Canon EOS R5',
+                        type: 'كاميرا',
+                        serial: 'CNR5-2024-001',
+                        price: 5000000,
+                        status: 'in'
+                    },
+                    {
+                        id: 2,
+                        name: 'Canon RF 24-70mm f/2.8',
+                        type: 'عدسة',
+                        serial: 'CNLENS-2024-002',
+                        price: 2500000,
+                        status: 'in'
+                    }
+                ];
+            }
+            
+            if (customers.length === 0) {
+                customers = [
+                    {
+                        id: 1,
+                        name: 'شركة النور للإعلان',
+                        phone: '0775 111 2222',
+                        projectType: 'إعلان تجاري',
+                        location: 'النجف',
+                        totalAmount: 3000000,
+                        receivedAmount: 1500000,
+                        remainingAmount: 1500000
+                    }
+                ];
+            }
+            
+            saveData();
+        }
+
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            
+            // إضافة بيانات تجريبية إذا لزم الأمر
+            if (employees.length === 0 && equipment.length === 0) {
+                addSampleData();
+            }
+        });
+
+        // منع الإغلاق بدون حفظ
+        window.addEventListener('beforeunload', (e) => {
+            saveData();
+        });
+    </script>
+</body>
+</html>
